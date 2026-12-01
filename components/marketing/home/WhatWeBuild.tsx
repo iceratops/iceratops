@@ -41,7 +41,7 @@ const cards = [
   },
   {
     title: 'Workflow automation & AI',
-    text: 'AI-assisted responses, qualification, and follow-up, with human controls for pricing, commitments, and sensitive decisions.',
+    text: 'Pull job details from requests, draft replies, and flag missing information. Your team reviews prices, commitments, and sensitive replies.',
     icon: (
       <svg
         aria-hidden="true"

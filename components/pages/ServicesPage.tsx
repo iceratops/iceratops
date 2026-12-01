@@ -5,10 +5,11 @@ import { SectionHeading } from '@/components/marketing/SectionHeading'
 import { ServiceCardGrid } from '@/components/marketing/services/ServiceCardGrid'
 import { SystemsDiagram } from '@/components/marketing/visuals/SystemsDiagram'
 import { ButtonLink } from '@/components/primitives/Button'
+import { Card, CardText, CardTitle } from '@/components/primitives/Card'
 import { Container } from '@/components/primitives/Container'
 import { Section } from '@/components/primitives/Section'
 import { ServicesJsonLd } from '@/components/seo/ServicesJsonLd'
-import { services } from '@/content/services'
+import { aiWorkflow, services, workflowAutomationSlug } from '@/content/services'
 import { servicesHowWeWork, servicesPage } from '@/content/site'
 import type { Locale } from '@/lib/i18n'
 import { getTranslator } from '@/lib/translations'
@@ -38,6 +39,24 @@ export default function ServicesPage({ locale = 'en' }: { locale?: Locale }) {
               highlights: service.highlights.map((value) => t(value)),
             }))}
           />
+        </Container>
+      </Section>
+
+      <Section className="scroll-mt-32" id={workflowAutomationSlug}>
+        <Container>
+          <SectionHeading
+            className="reveal"
+            description={t(aiWorkflow.description)}
+            title={t(aiWorkflow.title)}
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {aiWorkflow.details.map((detail) => (
+              <Card className="reveal" key={detail.title}>
+                <CardTitle as="h3">{t(detail.title)}</CardTitle>
+                <CardText>{t(detail.text)}</CardText>
+              </Card>
+            ))}
+          </div>
         </Container>
       </Section>
 

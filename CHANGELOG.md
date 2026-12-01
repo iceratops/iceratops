@@ -6,6 +6,10 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 
 ## Unreleased
 
+### AI services
+
+- Named hosted model options and the Qwen3/Ollama field service prototype. Explained structured outputs, document retrieval, and staff review on Services across all nine languages.
+
 ### Production dependency patches
 
 - Updated Next.js to 15.5.29 within the current major version and refreshed the affected image and source-map packages. The production dependency audit reports zero known advisories.
