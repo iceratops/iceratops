@@ -6,6 +6,10 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 
 ## Unreleased
 
+### Production dependency patches
+
+- Updated Next.js to 15.5.29 within the current major version and refreshed the affected image and source-map packages. The production dependency audit reports zero known advisories.
+
 ### Commercial copy and inquiry experience
 
 - Clarified what we connect on Home, what each service delivers, and what ongoing support can cover. Made founder access, project deliverables, and acceptance checks explicit.
