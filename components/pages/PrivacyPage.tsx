@@ -8,7 +8,7 @@ import { getTranslator } from '@/lib/translations'
 const sections = [
   {
     title: 'What we collect',
-    body: 'The inquiry forms ask for your first name, email address, and a short note. We also record the selected website language and whether you sent a business or private inquiry.',
+    body: 'The inquiry forms ask for your name, email address, and a short note. We also record the selected website language and whether you sent a business or private inquiry.',
   },
   {
     title: 'How we use it',

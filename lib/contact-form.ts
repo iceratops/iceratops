@@ -56,7 +56,7 @@ function isEmail(value: string) {
 export function validateContactField(field: ContactField, rawValue: string): string | undefined {
   const value = rawValue.trim()
   if (!value) {
-    if (field === 'first-name') return 'Enter your first name.'
+    if (field === 'first-name') return 'Enter your name.'
     if (field === 'email') return 'Enter your email address.'
     if (field === 'message') return 'Tell us what you want to build or improve.'
     return

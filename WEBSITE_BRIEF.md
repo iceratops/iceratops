@@ -18,7 +18,7 @@ A distinct practice for personal and household coordination, with its own `/priv
 
 Private systems are built around an individual or household, their routines, properties, plans, documents, obligations, and trusted assistants, staff, or advisers. Lead with reduced coordination and clearer responsibilities. Agree access, connected tools, information storage and retention, ownership, support, timing, and cost per engagement. Use the same engineering standards for business and private projects. Do not invent privacy guarantees, certifications, concierge delivery, staffing, or proof of private-client work.
 
-Keep the main homepage business-first, with a compact Private introduction lower down. Both forms ask for first name, email, and a short note. Private uses a high-level outline prompt and explicit inquiry context in the existing Netlify form. Its confirmation is `/private/success`. All nine locales remain equivalent.
+Keep the main homepage business-first, with a compact Private introduction lower down. Both forms ask for name, email, and a short note. Private uses a high-level outline prompt and explicit inquiry context in the existing Netlify form. Its confirmation is `/private/success`. All nine locales remain equivalent.
 
 ## Global availability and company origin
 

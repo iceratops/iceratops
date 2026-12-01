@@ -545,7 +545,17 @@ async function checkLocalizedPages() {
             JSON.stringify(['first-name', 'email', 'message']) ||
           visibleFields.some((tag) => !hasAttribute(tag, 'required'))
         )
-          recordFailure(`${path} must show only first name, email, and a required note`)
+          recordFailure(`${path} must show only name, email, and a required note`)
+        const nameField = visibleFields.find((tag) => findAttribute(tag, 'name') === 'first-name')
+        const nameLabel = form?.body.match(
+          /<label\b[^>]*\bfor=["']first-name["'][^>]*>([\s\S]*?)<\/label>/i,
+        )
+        if (
+          !nameField ||
+          findAttribute(nameField, 'autocomplete') !== 'name' ||
+          textContent(nameLabel?.[1] ?? '').trim() !== messages.Name
+        )
+          recordFailure(`${path} must show the Name label and support full-name autofill`)
         const note = visibleFields.find((tag) => findAttribute(tag, 'name') === 'message')
         if (
           !note ||

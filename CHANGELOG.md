@@ -9,6 +9,7 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 ### Shorter inquiry forms
 
 - Reduced both inquiry forms to first name, email, and a note with a 500-character limit and counter. Kept legacy Netlify fields, website language and inquiry context, and localized confirmations. Updated the privacy notice and route checks.
+- Changed both forms to one Name field with full-name autofill and kept the Netlify submission fields compatible.
 
 ### Service deliverables and handoff
 

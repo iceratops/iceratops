@@ -161,18 +161,19 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
 
       <div>
         <label className={labelClasses} htmlFor="first-name">
-          {t('First name')}
+          {t('Name')}
         </label>
         <input
           aria-describedby={errors['first-name'] ? 'first-name-error' : undefined}
           aria-invalid={Boolean(errors['first-name'])}
-          autoComplete="given-name"
+          autoComplete="name"
           className={fieldClasses}
           dir="auto"
           id="first-name"
           maxLength={fieldLimits['first-name']}
           name="first-name"
           required
+          spellCheck={false}
           type="text"
         />
         {fieldError('first-name')}
