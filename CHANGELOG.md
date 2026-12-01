@@ -6,6 +6,10 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 
 ## Unreleased
 
+### Service deliverables and handoff
+
+- Named concrete builds across all four services, including customer portals, booking forms, request routing, and data integrations. Replaced the general process panel and duplicate Private promo with a short handoff checklist and optional support.
+
 ### AI services
 
 - Named hosted model options and the Qwen3/Ollama field service prototype. Explained structured outputs, document retrieval, and staff review on Services across all nine languages.

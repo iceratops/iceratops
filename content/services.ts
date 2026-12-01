@@ -32,13 +32,13 @@ export const services = [
   {
     slug: 'custom-software-digital-products',
     name: 'Custom Software & Digital Products',
-    outcome: 'Give your team a tool built for the job it needs to do.',
+    outcome: 'Give customers and staff one place to manage work.',
     summary:
-      'Purpose-built applications and platforms for customer, operational, and product needs, scoped around a clear outcome.',
+      'We build web apps that replace spreadsheet trackers and shared inboxes. Start with the smallest version your customers or staff can use.',
     highlights: [
-      'Web applications and internal tools',
-      'Customer and operational platforms',
-      'Product prototypes and focused MVPs',
+      'Customer portals for requests and status',
+      'Staff dashboards with permissions and work queues',
+      'Prototypes and first releases for new products',
     ],
   },
   {
@@ -46,11 +46,11 @@ export const services = [
     name: 'Websites & Digital Experiences',
     outcome: 'Make it easy for customers to request a quote or book.',
     summary:
-      'Modern websites and front ends built to communicate clearly, support useful inquiry paths, and stay maintainable.',
+      'We build and rebuild service websites. A quote request or booking can go straight to the person or tool responsible for following up.',
     highlights: [
-      'Responsive websites and redesigns',
-      'Conversion and inquiry paths',
-      'Accessible, maintainable front ends',
+      'Responsive service pages and landing pages',
+      'Quote forms, booking flows, and confirmations',
+      'Search setup with page titles, sitemaps, and redirects',
     ],
   },
   {
@@ -60,9 +60,9 @@ export const services = [
     summary:
       'Extract details from incoming requests, route them to the right person, and draft replies or reports for review.',
     highlights: [
-      'Inquiry and request workflows',
+      'Intake rules and request routing',
       'LLM integration and staff review',
-      'Process visibility and documented handoffs',
+      'Follow-up reminders and flags for missing details',
     ],
   },
   {
@@ -70,11 +70,11 @@ export const services = [
     name: 'Systems & Integrations',
     outcome: 'Keep customer records and schedules in sync.',
     summary:
-      'Integrations and cloud-connected applications that move information reliably between the platforms your team uses.',
+      'Connect bookings, customer records, and job status across your tools. We define where each record lives and how to handle a failed update.',
     highlights: [
-      'API and platform integrations',
-      'Reliable data flows',
-      'Modernization of fragmented processes',
+      'CRM, calendar, and form connections',
+      'API integrations and field mapping',
+      'Duplicate checks and retries for failed updates',
     ],
   },
 ] as const satisfies readonly Service[]

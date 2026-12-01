@@ -40,17 +40,22 @@ export const servicesPage = {
   eyebrow: 'Services',
   title: 'Connect your tools from inquiry to delivery.',
   description:
-    'We build websites, custom software, and integrations that help your team capture inquiries, follow up, and hand work over.',
+    'Build a quote form, staff portal, or a connection between your CRM and calendar. Start with one improvement or connect the full workflow.',
   closingCta: {
-    title: 'Let us talk about what you need to build.',
+    title: 'What do you need to build or fix?',
   },
 } as const
 
-export const servicesHowWeWork = {
-  eyebrow: 'How we work',
-  title: 'Built to fit your team and your systems.',
+export const servicesHandoff = {
+  title: 'What you get at handoff',
   description:
-    'A useful system fits the people who use it and the tools they rely on. We plan for both, with clear deliverables and documentation. Ownership and any software licenses are agreed as part of the project scope.',
+    'Before we start, we agree on what to build, how to test it, and who will own the code and accounts.',
+  deliverables: [
+    'Working software tested against the agreed scope.',
+    'Access to the agreed accounts and code, with license terms documented.',
+    'A walkthrough and notes on how to run and maintain the system.',
+  ],
+  support: 'Optional support can cover updates, integration checks, and small improvements.',
 } as const
 
 export const approachPage = {

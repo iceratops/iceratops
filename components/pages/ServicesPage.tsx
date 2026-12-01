@@ -1,16 +1,14 @@
 import { ClosingCta } from '@/components/marketing/ClosingCta'
 import { PageHero } from '@/components/marketing/PageHero'
-import { PrivateIntro } from '@/components/marketing/PrivateIntro'
 import { SectionHeading } from '@/components/marketing/SectionHeading'
 import { ServiceCardGrid } from '@/components/marketing/services/ServiceCardGrid'
-import { SystemsDiagram } from '@/components/marketing/visuals/SystemsDiagram'
 import { ButtonLink } from '@/components/primitives/Button'
 import { Card, CardText, CardTitle } from '@/components/primitives/Card'
 import { Container } from '@/components/primitives/Container'
 import { Section } from '@/components/primitives/Section'
 import { ServicesJsonLd } from '@/components/seo/ServicesJsonLd'
 import { aiWorkflow, services, workflowAutomationSlug } from '@/content/services'
-import { servicesHowWeWork, servicesPage } from '@/content/site'
+import { servicesHandoff, servicesPage } from '@/content/site'
 import type { Locale } from '@/lib/i18n'
 import { getTranslator } from '@/lib/translations'
 import { getWorkingDemoUrl } from '@/lib/working-demo'
@@ -60,24 +58,20 @@ export default function ServicesPage({ locale = 'en' }: { locale?: Locale }) {
         </Container>
       </Section>
 
-      <Section surface="panel">
-        <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="reveal max-w-md">
-            <SectionHeading
-              description={t(servicesHowWeWork.description)}
-              eyebrow={t(servicesHowWeWork.eyebrow)}
-              title={t(servicesHowWeWork.title)}
-            />
-            <div className="mt-6 border-t border-white/10 pt-5">
-              <h3 className="font-orbitron text-sm font-semibold text-white">
-                {t('Support after launch')}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">
-                {t(
-                  'We can agree on ongoing support for the systems we build. It can cover updates, integration checks, and improvements as your workflow changes.',
-                )}
-              </p>
-            </div>
+      <Section className="scroll-mt-16" id="handoff" surface="panel">
+        <Container className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+          <SectionHeading
+            className="reveal"
+            description={t(servicesHandoff.description)}
+            title={t(servicesHandoff.title)}
+          />
+          <div className="reveal">
+            <ul className="list-disc space-y-2 ps-5 text-base leading-7 text-slate-200 marker:text-amber-300">
+              {servicesHandoff.deliverables.map((deliverable) => (
+                <li key={deliverable}>{t(deliverable)}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm leading-6 text-slate-300">{t(servicesHandoff.support)}</p>
             {workingDemoUrl ? (
               <ButtonLink
                 className="mt-6"
@@ -85,17 +79,13 @@ export default function ServicesPage({ locale = 'en' }: { locale?: Locale }) {
                 href={workingDemoUrl}
                 variant="secondary"
               >
-                {t('Try the working demo')}
+                {t('Explore ClearFlow')}
               </ButtonLink>
             ) : null}
-          </div>
-          <div className="reveal" style={{ transitionDelay: '120ms' }}>
-            <SystemsDiagram locale={locale} />
           </div>
         </Container>
       </Section>
 
-      <PrivateIntro locale={locale} />
       <ClosingCta locale={locale} title={t(servicesPage.closingCta.title)} />
     </>
   )
