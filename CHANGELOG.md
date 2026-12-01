@@ -6,6 +6,10 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 
 ## Unreleased
 
+### Shorter inquiry forms
+
+- Reduced both inquiry forms to first name, email, and a note with a 500-character limit and counter. Kept legacy Netlify fields, website language and inquiry context, and localized confirmations. Updated the privacy notice and route checks.
+
 ### Service deliverables and handoff
 
 - Named concrete builds across all four services, including customer portals, booking forms, request routing, and data integrations. Replaced the general process panel and duplicate Private promo with a short handoff checklist and optional support.

@@ -8,7 +8,7 @@ import { getTranslator } from '@/lib/translations'
 const sections = [
   {
     title: 'What we collect',
-    body: 'The project inquiry form asks for your first name, email address, and project details. Last name, company or organization, country or region, preferred reply language, and website URL are optional.',
+    body: 'The inquiry forms ask for your first name, email address, and a short note. We also record the selected website language and whether you sent a business or private inquiry.',
   },
   {
     title: 'How we use it',
@@ -41,27 +41,14 @@ export default function PrivacyPage({ locale = 'en' }: { locale?: Locale }) {
       />
       <Section className="pb-16 pt-8 sm:pb-24 sm:pt-10">
         <Container size="narrow">
-          <p className="reveal text-sm text-slate-400">{t('Effective September 19, 2026')}</p>
+          <p className="reveal text-sm text-slate-400">{t('Effective December 1, 2026')}</p>
           <div className="mt-8 space-y-8">
             {sections.map((section) => (
               <section className="reveal" key={section.title}>
                 <h2 className="font-orbitron text-lg font-semibold text-white">
                   {t(section.title)}
                 </h2>
-                <p className="mt-3 text-base leading-7 text-slate-300">
-                  {t(section.body)}
-                  {section.title === 'What we collect' && (
-                    <>
-                      {' '}
-                      {t(
-                        'We also include the selected website language with your inquiry to help route your reply.',
-                      )}{' '}
-                      {t(
-                        'Private inquiries ask for an optional role or household instead of a company or website. Each submission records whether it is a business or private inquiry.',
-                      )}
-                    </>
-                  )}
-                </p>
+                <p className="mt-3 text-base leading-7 text-slate-300">{t(section.body)}</p>
               </section>
             ))}
           </div>

@@ -534,6 +534,25 @@ async function checkLocalizedPages() {
           JSON.stringify(formFieldNames(form.body)) !== JSON.stringify(formFieldNames(enForm.body))
         )
           recordFailure(`${path} changes the form field contract`)
+        const visibleFields = (
+          form?.body.match(/<(?:input|textarea|select)\b[^>]*>/gi) ?? []
+        ).filter(
+          (tag) =>
+            findAttribute(tag, 'type') !== 'hidden' && findAttribute(tag, 'name') !== 'bot-field',
+        )
+        if (
+          JSON.stringify(visibleFields.map((tag) => findAttribute(tag, 'name'))) !==
+            JSON.stringify(['first-name', 'email', 'message']) ||
+          visibleFields.some((tag) => !hasAttribute(tag, 'required'))
+        )
+          recordFailure(`${path} must show only first name, email, and a required note`)
+        const note = visibleFields.find((tag) => findAttribute(tag, 'name') === 'message')
+        if (
+          !note ||
+          findAttribute(note, 'maxlength') !== '500' ||
+          !form?.body.includes('id="message-count"')
+        )
+          recordFailure(`${path} must show the note counter and limit the note to 500 characters`)
         const inputs = form?.body.match(/<input\b[^>]*>/gi) ?? []
         const inquiryType = inputs.find((tag) => findAttribute(tag, 'name') === 'inquiry-type')
         if (

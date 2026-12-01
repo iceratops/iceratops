@@ -62,7 +62,7 @@ test('enforces text limits at the boundary without counting surrounding whitespa
     ['last-name', 100],
     ['business', 200],
     ['preferred-language', 100],
-    ['message', 5000],
+    ['message', 500],
   ]) {
     assert.equal(validateContactField(field, `  ${'x'.repeat(limit)}  `), undefined, field)
     assert.ok(validateContactField(field, 'x'.repeat(limit + 1)), field)

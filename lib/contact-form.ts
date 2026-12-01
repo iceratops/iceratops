@@ -11,7 +11,7 @@ export const fieldLimits = {
   region: 100,
   'preferred-language': 100,
   website: 2048,
-  message: 5000,
+  message: 500,
 } as const
 
 export type ContactField = keyof typeof fieldLimits

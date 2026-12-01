@@ -125,9 +125,7 @@ export default function PrivatePage({ locale = 'en' }: { locale?: Locale }) {
               {t('Discuss a private system')}
             </h2>
             <p className="mt-5 text-base leading-7 text-slate-300">
-              {t(
-                'Tell us what you want to make easier and who helps you manage it. We will reply within one business day with a practical next step.',
-              )}
+              {t('Tell us what you want to make easier. We will reply within one business day.')}
             </p>
             <p className="mt-4 text-sm leading-6 text-slate-400">
               {t(

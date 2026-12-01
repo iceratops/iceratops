@@ -18,7 +18,7 @@ A distinct practice for personal and household coordination, with its own `/priv
 
 Private systems are built around an individual or household, their routines, properties, plans, documents, obligations, and trusted assistants, staff, or advisers. Lead with reduced coordination and clearer responsibilities. Agree access, connected tools, information storage and retention, ownership, support, timing, and cost per engagement. Use the same engineering standards for business and private projects. Do not invent privacy guarantees, certifications, concierge delivery, staffing, or proof of private-client work.
 
-Keep the main homepage business-first, with a compact Private introduction lower down. Private has a tailored form with optional role/household, no visible website field, a high-level outline prompt, and explicit inquiry context in the existing Netlify form. Its confirmation is `/private/success`. All nine locales remain equivalent.
+Keep the main homepage business-first, with a compact Private introduction lower down. Both forms ask for first name, email, and a short note. Private uses a high-level outline prompt and explicit inquiry context in the existing Netlify form. Its confirmation is `/private/success`. All nine locales remain equivalent.
 
 ## Global availability and company origin
 
@@ -127,7 +127,7 @@ These rules apply to all visible website copy.
 6. **Plain language at a sixth-grade reading level.**
 7. **Tight sentences.** If a sentence runs over 25 words, split it.
 8. **Location references are intentional.** Lead with worldwide availability. Retain the single factual Pflugerville, Texas, founding sentence on About and accurate founding-location metadata. Do not repeat country lists or Texas-founded badges.
-9. **Language-inclusive service.** Avoid English-only promises such as "plain-English" recommendations. Visitors can write inquiries in their own language and specify a preferred reply language independently of their country. Website translation does not imply native fluency, multilingual calls, or automatic translation of correspondence. Start with English, Arabic, Urdu, Hindi, Spanish, French, Portuguese, Simplified Chinese, and Traditional Chinese. Use full native language names with a globe, without flags or abbreviations. Label Arabic simply العربية and tailor its wording for Saudi readers. Maintain saved translations for all copy, controls, metadata, and form feedback.
+9. **Language-inclusive service.** Avoid English-only promises such as "plain-English" recommendations. Visitors can write inquiries in their own language. Website translation does not imply native fluency, multilingual calls, or automatic translation of correspondence. Start with English, Arabic, Urdu, Hindi, Spanish, French, Portuguese, Simplified Chinese, and Traditional Chinese. Use full native language names with a globe, without flags or abbreviations. Label Arabic simply العربية and tailor its wording for Saudi readers. Maintain saved translations for all copy, controls, metadata, and form feedback.
 
 ## Pricing direction
 

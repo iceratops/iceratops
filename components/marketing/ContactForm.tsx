@@ -4,9 +4,7 @@ import { useRouter } from 'next/navigation'
 import { type FocusEvent, type FormEvent, useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/components/i18n/I18nProvider'
 import Link from '@/components/i18n/LocalizedLink'
-import { CountrySelect } from '@/components/marketing/CountrySelect'
 import { Button } from '@/components/primitives/Button'
-import { countries } from '@/content/countries'
 import { site } from '@/content/site'
 import {
   type ContactErrors,
@@ -50,19 +48,13 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
 
   function handleBlur(event: FocusEvent<HTMLFormElement>) {
     const field = event.target
-    if (
-      !(field instanceof HTMLInputElement) &&
-      !(field instanceof HTMLSelectElement) &&
-      !(field instanceof HTMLTextAreaElement)
-    )
-      return
-    const fieldName = field.dataset.contactField ?? field.name
-    if (!Object.hasOwn(fieldLimits, fieldName)) return
-    const name = fieldName as ContactField
-    const value = new FormData(event.currentTarget).get(name)
+    if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLTextAreaElement)) return
+    if (!Object.hasOwn(fieldLimits, field.name)) return
+    const name = field.name as ContactField
+    const error = validateContactField(name, field.value)
     setErrors((current) => ({
       ...current,
-      [name]: validateContactField(name, String(value ?? '')),
+      [name]: error,
     }))
   }
 
@@ -104,9 +96,7 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
     })
     Object.assign(payload, values)
     payload['inquiry-type'] = inquiryType
-    // Preserve the original full-name field for existing Netlify integrations.
-    payload.name = [values['first-name'], values['last-name']].filter(Boolean).join(' ')
-    payload['region-code'] = countries.find((country) => country.name === values.region)?.code ?? ''
+    payload.name = values['first-name']
 
     submittingRef.current = true
     setSubmitState('submitting')
@@ -155,7 +145,13 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
       <input type="hidden" name="form-name" value="contact" />
       <input type="hidden" name="name" />
       <input type="hidden" name="inquiry-type" value={inquiryType} />
+      {/* Keep the existing Netlify fields while collecting less on new inquiries. */}
+      <input type="hidden" name="last-name" />
+      <input type="hidden" name="business" />
+      <input type="hidden" name="region" />
       <input type="hidden" name="region-code" />
+      <input type="hidden" name="preferred-language" />
+      <input type="hidden" name="website" />
       <input type="hidden" name="website-language" value={localeInfo[locale].tag} />
       {/* Spam honeypot: hidden from humans and assistive tech, only bots fill it. */}
       <div aria-hidden="true" className="hidden">
@@ -183,24 +179,6 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
       </div>
 
       <div>
-        <label className={labelClasses} htmlFor="last-name">
-          {t('Last name')} <span className="font-normal text-slate-400">{t('(optional)')}</span>
-        </label>
-        <input
-          aria-describedby={errors['last-name'] ? 'last-name-error' : undefined}
-          aria-invalid={Boolean(errors['last-name'])}
-          autoComplete="family-name"
-          className={fieldClasses}
-          dir="auto"
-          id="last-name"
-          maxLength={fieldLimits['last-name']}
-          name="last-name"
-          type="text"
-        />
-        {fieldError('last-name')}
-      </div>
-
-      <div>
         <label className={labelClasses} htmlFor="email">
           {t('Email')}
         </label>
@@ -222,94 +200,6 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
       </div>
 
       <div>
-        <label className={labelClasses} htmlFor="business">
-          {t(isPrivate ? 'Your role or household' : 'Company or organization')}{' '}
-          <span className="font-normal text-slate-400">{t('(optional)')}</span>
-        </label>
-        <input
-          aria-describedby={errors.business ? 'business-error' : undefined}
-          aria-invalid={Boolean(errors.business)}
-          autoComplete={isPrivate ? 'off' : 'organization'}
-          className={fieldClasses}
-          dir="auto"
-          id="business"
-          maxLength={fieldLimits.business}
-          name="business"
-          type="text"
-        />
-        {fieldError('business')}
-      </div>
-
-      <div>
-        <label className={labelClasses} htmlFor="region">
-          {t('Country or region')}{' '}
-          <span className="font-normal text-slate-400">{t('(optional)')}</span>
-        </label>
-        <CountrySelect
-          className={fieldClasses}
-          error={errors.region}
-          onValueChange={(value) => {
-            setErrors((current) => ({
-              ...current,
-              region: current.region ? validateContactField('region', value) : undefined,
-            }))
-            if (submitState === 'error' || submitState === 'preview') setSubmitState('idle')
-          }}
-        />
-        {fieldError('region')}
-      </div>
-
-      <div>
-        <label className={labelClasses} htmlFor="preferred-language">
-          {t('Preferred reply language')}{' '}
-          <span className="font-normal text-slate-400">{t('(optional)')}</span>
-        </label>
-        <p className="mt-1 text-sm leading-6 text-slate-400" id="preferred-language-help">
-          {t(
-            'Tell us which language you prefer for our written reply. You can write its name in your own language.',
-          )}
-        </p>
-        <input
-          aria-describedby={`preferred-language-help${errors['preferred-language'] ? ' preferred-language-error' : ''}`}
-          aria-invalid={Boolean(errors['preferred-language'])}
-          autoComplete="language"
-          className={fieldClasses}
-          dir="auto"
-          id="preferred-language"
-          defaultValue={localeInfo[locale].name}
-          maxLength={fieldLimits['preferred-language']}
-          name="preferred-language"
-          type="text"
-        />
-        {fieldError('preferred-language')}
-      </div>
-
-      {isPrivate ? (
-        <input type="hidden" name="website" value="" />
-      ) : (
-        <div>
-          <label className={labelClasses} htmlFor="website">
-            {t('Website URL')} <span className="font-normal text-slate-400">{t('(optional)')}</span>
-          </label>
-          <input
-            aria-describedby={errors.website ? 'website-error' : undefined}
-            aria-invalid={Boolean(errors.website)}
-            autoCapitalize="none"
-            autoComplete="url"
-            className={fieldClasses}
-            dir="ltr"
-            id="website"
-            maxLength={fieldLimits.website}
-            name="website"
-            placeholder="https://example.com"
-            spellCheck={false}
-            type="url"
-          />
-          {fieldError('website')}
-        </div>
-      )}
-
-      <div>
         <label className={labelClasses} htmlFor="message">
           {t(
             isPrivate
@@ -318,10 +208,12 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
           )}
         </label>
         <p className="mt-1 text-sm leading-6 text-slate-400" id="message-help">
-          {t(
-            isPrivate
-              ? 'A high-level outline is enough. Please leave out financial records, identity documents, and other sensitive details.'
-              : 'Write in the language you prefer. Share the current situation, the outcome you want, and any important constraints.',
+          {t('A sentence or two is enough.')}
+          {isPrivate && (
+            <>
+              {' '}
+              {t('Leave out financial records, identity documents, and other sensitive details.')}
+            </>
           )}
         </p>
         <textarea
@@ -334,11 +226,13 @@ export function ContactForm({ inquiryType = 'business' }: { inquiryType?: Inquir
           name="message"
           onChange={(event) => setMessageLength(event.target.value.length)}
           required
-          rows={5}
+          rows={3}
         />
         <p className="mt-2 text-sm text-slate-400" id="message-count">
-          {t(messageLength.toLocaleString(localeInfo[locale].tag))} /{' '}
-          {t(fieldLimits.message.toLocaleString(localeInfo[locale].tag))} {t('characters')}
+          {t('{count} / {limit} characters', {
+            count: messageLength.toLocaleString(localeInfo[locale].tag),
+            limit: fieldLimits.message.toLocaleString(localeInfo[locale].tag),
+          })}
         </p>
         {fieldError('message')}
       </div>
