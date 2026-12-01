@@ -1,5 +1,8 @@
 import { countries } from '@/content/countries'
 
+// Inquiry context is a fixed form variant, not a user-entered validation field.
+export type InquiryType = 'business' | 'private'
+
 export const fieldLimits = {
   'first-name': 100,
   'last-name': 100,

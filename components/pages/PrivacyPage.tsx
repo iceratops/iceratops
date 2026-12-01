@@ -41,7 +41,7 @@ export default function PrivacyPage({ locale = 'en' }: { locale?: Locale }) {
       />
       <Section className="pb-16 pt-8 sm:pb-24 sm:pt-10">
         <Container size="narrow">
-          <p className="reveal text-sm text-slate-400">{t('Effective September 9, 2026')}</p>
+          <p className="reveal text-sm text-slate-400">{t('Effective September 19, 2026')}</p>
           <div className="mt-8 space-y-8">
             {sections.map((section) => (
               <section className="reveal" key={section.title}>
@@ -55,6 +55,9 @@ export default function PrivacyPage({ locale = 'en' }: { locale?: Locale }) {
                       {' '}
                       {t(
                         'We also include the selected website language with your inquiry to help route your reply.',
+                      )}{' '}
+                      {t(
+                        'Private inquiries ask for an optional role or household instead of a company or website. Each submission records whether it is a business or private inquiry.',
                       )}
                     </>
                   )}

@@ -13,6 +13,7 @@ import {
   type ContactField,
   type ContactValues,
   fieldLimits,
+  type InquiryType,
   normalizeContactEmail,
   validateContact,
   validateContactField,
@@ -31,7 +32,8 @@ function encode(data: Record<string, string>) {
     .join('&')
 }
 
-export function ContactForm() {
+export function ContactForm({ inquiryType = 'business' }: { inquiryType?: InquiryType }) {
+  const isPrivate = inquiryType === 'private'
   const { locale, t } = useI18n()
   const router = useRouter()
   const [isInteractive, setIsInteractive] = useState(false)
@@ -101,6 +103,7 @@ export function ContactForm() {
       payload[key] = typeof value === 'string' ? value : ''
     })
     Object.assign(payload, values)
+    payload['inquiry-type'] = inquiryType
     // Preserve the original full-name field for existing Netlify integrations.
     payload.name = [values['first-name'], values['last-name']].filter(Boolean).join(' ')
     payload['region-code'] = countries.find((country) => country.name === values.region)?.code ?? ''
@@ -119,7 +122,9 @@ export function ContactForm() {
       if (!response.ok) {
         throw new Error('Request failed')
       }
-      router.push(localizedPath('/start-a-project/success', locale))
+      router.push(
+        localizedPath(isPrivate ? '/private/success' : '/start-a-project/success', locale),
+      )
     } catch {
       setSubmitState('error')
     } finally {
@@ -149,6 +154,7 @@ export function ContactForm() {
     >
       <input type="hidden" name="form-name" value="contact" />
       <input type="hidden" name="name" />
+      <input type="hidden" name="inquiry-type" value={inquiryType} />
       <input type="hidden" name="region-code" />
       <input type="hidden" name="website-language" value={localeInfo[locale].tag} />
       {/* Spam honeypot: hidden from humans and assistive tech, only bots fill it. */}
@@ -217,13 +223,13 @@ export function ContactForm() {
 
       <div>
         <label className={labelClasses} htmlFor="business">
-          {t('Company or organization')}{' '}
+          {t(isPrivate ? 'Your role or household' : 'Company or organization')}{' '}
           <span className="font-normal text-slate-400">{t('(optional)')}</span>
         </label>
         <input
           aria-describedby={errors.business ? 'business-error' : undefined}
           aria-invalid={Boolean(errors.business)}
-          autoComplete="organization"
+          autoComplete={isPrivate ? 'off' : 'organization'}
           className={fieldClasses}
           dir="auto"
           id="business"
@@ -278,34 +284,44 @@ export function ContactForm() {
         {fieldError('preferred-language')}
       </div>
 
-      <div>
-        <label className={labelClasses} htmlFor="website">
-          {t('Website URL')} <span className="font-normal text-slate-400">{t('(optional)')}</span>
-        </label>
-        <input
-          aria-describedby={errors.website ? 'website-error' : undefined}
-          aria-invalid={Boolean(errors.website)}
-          autoCapitalize="none"
-          autoComplete="url"
-          className={fieldClasses}
-          dir="ltr"
-          id="website"
-          maxLength={fieldLimits.website}
-          name="website"
-          placeholder="https://example.com"
-          spellCheck={false}
-          type="url"
-        />
-        {fieldError('website')}
-      </div>
+      {isPrivate ? (
+        <input type="hidden" name="website" value="" />
+      ) : (
+        <div>
+          <label className={labelClasses} htmlFor="website">
+            {t('Website URL')} <span className="font-normal text-slate-400">{t('(optional)')}</span>
+          </label>
+          <input
+            aria-describedby={errors.website ? 'website-error' : undefined}
+            aria-invalid={Boolean(errors.website)}
+            autoCapitalize="none"
+            autoComplete="url"
+            className={fieldClasses}
+            dir="ltr"
+            id="website"
+            maxLength={fieldLimits.website}
+            name="website"
+            placeholder="https://example.com"
+            spellCheck={false}
+            type="url"
+          />
+          {fieldError('website')}
+        </div>
+      )}
 
       <div>
         <label className={labelClasses} htmlFor="message">
-          {t('What are you trying to build or improve?')}
+          {t(
+            isPrivate
+              ? 'What would you like to make easier?'
+              : 'What are you trying to build or improve?',
+          )}
         </label>
         <p className="mt-1 text-sm leading-6 text-slate-400" id="message-help">
           {t(
-            'Write in the language you prefer. Share the current situation, the outcome you want, and any important constraints.',
+            isPrivate
+              ? 'A high-level outline is enough. Please leave out financial records, identity documents, and other sensitive details.'
+              : 'Write in the language you prefer. Share the current situation, the outcome you want, and any important constraints.',
           )}
         </p>
         <textarea
@@ -340,7 +356,7 @@ export function ContactForm() {
           {t('JavaScript is required to submit this form online. Email')}{' '}
           <a
             className="font-semibold underline underline-offset-4"
-            href={`mailto:${site.contact.email}?subject=${site.contact.projectSubject}`}
+            href={`mailto:${site.contact.email}?subject=${isPrivate ? 'Iceratops%20Private' : site.contact.projectSubject}`}
           >
             {t(site.contact.email)}
           </a>{' '}
@@ -364,7 +380,9 @@ export function ContactForm() {
               ? 'Sending...'
               : isLocalPreview
                 ? 'Check inquiry'
-                : 'Send project inquiry',
+                : isPrivate
+                  ? 'Discuss a private system'
+                  : 'Request a workflow review',
           )}
         </Button>
       </div>

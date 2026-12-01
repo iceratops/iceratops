@@ -5,16 +5,16 @@ import { getTranslator } from '@/lib/translations'
 
 const engagements = [
   {
-    title: 'Focused projects',
-    text: 'A one-off build or improvement with a clear finish. A website refresh, a useful internal tool, or an integration between existing systems.',
+    title: 'Fix a bottleneck',
+    text: 'Resolve one costly break in the process, such as weak intake, missed follow-up, or repeated data entry. A defined scope and a clear finish.',
   },
   {
-    title: 'Custom software & systems',
-    text: 'Applications, digital products, and connected platforms built around your requirements. We define the scope and deliver in manageable stages.',
+    title: 'Connect a workflow',
+    text: 'Connect the steps from inquiry to team handoff. We assess your tools and agree which integrations and controls the workflow needs.',
   },
   {
-    title: 'Ongoing support',
-    text: 'Maintenance, improvements, and technical guidance as your needs change. Agree on the support that fits your team and your systems.',
+    title: 'Build a custom operational system',
+    text: 'For larger or more complex organizations: bespoke software, APIs, and shared dashboards, delivered in stages with documentation and ongoing support.',
   },
 ] as const
 
@@ -29,7 +29,7 @@ export function Engagements({ locale = 'en' }: { locale?: Locale }) {
         <div className="reveal max-w-2xl">
           <Eyebrow>{t('Ways to work together')}</Eyebrow>
           <h2 className="font-orbitron mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">
-            {t('A focused project or a longer partnership.')}
+            {t('Start with the problem worth solving.')}
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-300">
             {t(

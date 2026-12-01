@@ -2,10 +2,18 @@ import { ButtonLink } from '@/components/primitives/Button'
 import { Container } from '@/components/primitives/Container'
 import { Section } from '@/components/primitives/Section'
 import { contactPage } from '@/content/site'
+import type { InquiryType } from '@/lib/contact-form'
 import type { Locale } from '@/lib/i18n'
 import { getTranslator } from '@/lib/translations'
 
-export default function SuccessPage({ locale = 'en' }: { locale?: Locale }) {
+export default function SuccessPage({
+  locale = 'en',
+  inquiryType = 'business',
+}: {
+  locale?: Locale
+  inquiryType?: InquiryType
+}) {
+  const isPrivate = inquiryType === 'private'
   const t = getTranslator(locale)
   return (
     <Section className="pb-20 pt-16 sm:pb-28 sm:pt-24">
@@ -24,7 +32,7 @@ export default function SuccessPage({ locale = 'en' }: { locale?: Locale }) {
             </svg>
           </span>
           <h1 className="font-orbitron mt-6 break-words text-2xl font-bold leading-snug text-white sm:text-3xl">
-            {t(contactPage.success.title)}
+            {t(isPrivate ? 'Thanks, your private inquiry is in.' : contactPage.success.title)}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-7 text-slate-300">
             {t(contactPage.success.description)}
@@ -33,8 +41,12 @@ export default function SuccessPage({ locale = 'en' }: { locale?: Locale }) {
             <ButtonLink className="w-full sm:w-auto" href="/" variant="secondary">
               {t('Back to home')}
             </ButtonLink>
-            <ButtonLink className="w-full sm:w-auto" href="/services" variant="secondary">
-              {t('Explore capabilities')}
+            <ButtonLink
+              className="w-full sm:w-auto"
+              href={isPrivate ? '/private' : '/services'}
+              variant="secondary"
+            >
+              {t(isPrivate ? 'Explore Iceratops Private' : 'Explore capabilities')}
             </ButtonLink>
           </div>
         </div>

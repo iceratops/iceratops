@@ -23,23 +23,24 @@ export function Hero({ locale = 'en' }: { locale?: Locale }) {
           <p className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200">
             {t('Founder-led · Available worldwide')}
           </p>
-          <h1 className="font-orbitron mt-6 text-[2rem]/[1.18] font-bold text-white sm:text-[2.6rem]/[1.14] lg:text-[3.1rem]/[1.12]">
-            {t('Build better')} <span className="gradient-text">{t('digital systems.')}</span>
+          <h1 className="font-orbitron mt-6 text-[1.85rem]/[1.18] font-bold text-white sm:text-[2.6rem]/[1.14] lg:text-[2.9rem]/[1.16]">
+            {t('Turn more inquiries into')}{' '}
+            <span className="gradient-text">{t('booked work.')}</span>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
             {t(
-              'We build software, digital products, websites, and connected systems for organizations worldwide.',
+              'We connect your website, scheduling tools, and customer records so your service team can follow up and hand work over.',
             )}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink className="w-full sm:w-auto" href={primaryCta.href}>
+          <div className="mt-8 flex flex-col gap-3 xl:flex-row">
+            <ButtonLink className="w-full xl:w-auto" href={primaryCta.href}>
               {t(primaryCta.label)}
             </ButtonLink>
             <Link
               className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-amber-300/50 hover:text-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
-              href="/services"
+              href="#example"
             >
-              {t('Explore capabilities')}
+              {t('Watch the service workflow')}
             </Link>
           </div>
           <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
@@ -62,7 +63,7 @@ function HeroVisual({ locale = 'en' }: { locale?: Locale }) {
   return (
     <div
       aria-hidden="true"
-      className="reveal relative mx-auto hidden w-full max-w-md pb-10 md:me-0 md:block"
+      className="reveal relative mx-auto w-full min-w-0 max-w-md md:me-0"
       style={{ transitionDelay: '140ms' }}
     >
       <div className="hero-flow-site overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl shadow-slate-950/40 backdrop-blur">
@@ -71,49 +72,19 @@ function HeroVisual({ locale = 'en' }: { locale?: Locale }) {
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="ms-2 flex-1 truncate rounded-md bg-white/5 px-3 py-1 text-[11px] text-slate-400">
-            {t('Your digital platform')}
+            {t('Website inquiry')}
           </span>
         </div>
-        <div className="space-y-4 p-6">
-          <div className="flex items-center justify-between">
-            <div className="h-3 w-24 rounded bg-white/20" />
-            <div className="flex gap-2">
-              <div className="h-2 w-9 rounded bg-white/10" />
-              <div className="h-2 w-9 rounded bg-white/10" />
-              <div className="h-2 w-9 rounded bg-white/10" />
-            </div>
-          </div>
-          <div className="space-y-2.5 pt-1">
-            <div className="h-4 w-4/5 rounded bg-white/25" />
-            <div className="h-4 w-3/5 rounded bg-white/15" />
-          </div>
-          <div className="hero-flow-source h-9 w-36 rounded-lg bg-amber-400" />
+        <div className="space-y-3 p-5 pb-8 sm:p-6 sm:pb-9">
+          <p className="font-orbitron text-lg font-semibold text-white">{t('Inquiry received')}</p>
+          <p className="text-sm leading-6 text-slate-300">
+            {t('The right details. A clear next step.')}
+          </p>
+          <div className="hero-flow-source h-1.5 w-3/5 rounded-full bg-amber-400" />
         </div>
       </div>
 
-      <svg
-        aria-hidden="true"
-        className="hero-flow-connector pointer-events-none absolute left-[9.75rem] top-[7.25rem] z-10 hidden h-16 w-20 overflow-visible text-amber-300 lg:block"
-        fill="none"
-        viewBox="0 0 80 64"
-      >
-        <path
-          className="hero-flow-path"
-          d="M4 56C38 56 42 8 76 8"
-          pathLength="100"
-          stroke="currentColor"
-          strokeLinecap="round"
-        />
-        <path
-          className="hero-flow-signal"
-          d="M4 56C38 56 42 8 76 8"
-          pathLength="100"
-          stroke="currentColor"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <div className="hero-flow-inbox absolute -bottom-2 -right-3 z-20 w-64 rounded-xl border border-white/10 bg-slate-950/90 p-4 shadow-xl shadow-slate-950/50 backdrop-blur sm:-right-6">
+      <div className="hero-flow-inbox relative z-20 -mt-3 ms-auto w-[92%] rounded-xl border border-white/10 bg-slate-950/90 p-4 shadow-xl shadow-slate-950/50 backdrop-blur">
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold text-white">{t('Connected systems')}</p>
           <span className="rounded-full bg-amber-300/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
@@ -137,7 +108,7 @@ function HeroVisual({ locale = 'en' }: { locale?: Locale }) {
               </svg>
             </span>
             <p className="min-w-0 flex-1 text-[11px] font-medium text-white">
-              {t('Application · team workspace')}
+              {t('Reply prepared')}
             </p>
             <span className="flex-none rounded-full bg-amber-400/90 px-1.5 py-0.5 text-[9px] font-bold text-slate-950">
               {t('Ready')}
@@ -162,7 +133,7 @@ function HeroVisual({ locale = 'en' }: { locale?: Locale }) {
               </svg>
             </span>
             <p className="min-w-0 flex-1 text-[11px] font-medium text-white">
-              {t('APIs · connected tools')}
+              {t('Appointment confirmed')}
             </p>
             <span className="flex-none rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
               {t('Linked')}
@@ -184,7 +155,7 @@ function HeroVisual({ locale = 'en' }: { locale?: Locale }) {
               </svg>
             </span>
             <p className="min-w-0 flex-1 text-[11px] font-medium text-white">
-              {t('Data · shared records')}
+              {t('Service handoff')}
             </p>
             <span className="flex-none rounded-full bg-amber-300/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-200">
               {t('Synced')}

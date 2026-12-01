@@ -6,6 +6,27 @@ We do not track tiny copy edits, formatting-only changes, experimental work that
 
 ## Unreleased
 
+### Commercial copy and inquiry experience
+
+- Clarified what we connect on Home, what each service delivers, and what ongoing support can cover. Made founder access, project deliverables, and acceptance checks explicit.
+- Moved the business inquiry form closer to the top and explained what a free initial review includes. Updated the related page descriptions and all nine catalogs.
+
+### Iceratops Private
+
+- Added a dedicated Private practice for personal and household coordination, distinct from company operations and software products. Included scoped examples, a direct service comparison, and a private working approach without invented client proof or privacy guarantees.
+- Added `/private` and its noindex `/private/success` confirmation in all nine languages. Introduced Private in shared navigation and compact homepage/Services sections while retaining the business-first hero and brand system.
+- Reused the validated contact form with household-oriented prompts, no visible website field, and an explicit business/private inquiry label. Preserved Netlify's form name, action, compatibility fields, and local-preview behavior; updated its detector and HTTP contract checks.
+- Updated metadata, sitemap, privacy disclosure, and the founder brief. Lint, translation checks, typecheck, 28 tests, the 86-page production build, and 63-public-route HTTP validation pass. Checked seven widths, all nine translated Private pages, keyboard navigation, and local validation for both forms. Production Netlify delivery remains a post-deployment check.
+
+### Outcome-led positioning and workflow review
+
+- Shifted the homepage from a service inventory to inquiry-to-completed-work outcomes for growing service businesses. Added concrete workflow gaps and retained full custom software, API, integration, and ongoing-support capability.
+- Brought the inquiry story forward, expanded it by default, kept its phase labels visible on mobile, and added continuous progress that pauses with the story. Reused the hero panels for the same journey on every viewport. Preserved reduced-motion summaries, route entrances, fonts, logos, and ambient effects.
+- Reframed engagements around a bottleneck, a connected workflow, or a custom operational system. Added ClearFlow proof based on its implementation, without customer-result claims or a hard-coded public URL.
+- Unified the primary CTA around a workflow review while retaining `/start-a-project`, form fields, Netlify detector/action, and success path. Updated metadata, footer positioning, all nine language catalogs, and the founder brief. Added a smooth, reduced-motion-aware menu icon transition.
+- Verified on Node 24.18.0: lint, typecheck, all 28 tests, production build, and the 54-route HTTP validator pass. Checked seven viewport widths, RTL, keyboard navigation, local form validation, and story controls. Production Netlify receipt and a reachable ClearFlow demo URL remain live checks.
+
+
 ### Release security patches
 
 - Updated Next.js within version 15 to 15.5.25 and advanced the existing PostCSS override to 8.5.23 after the release audit found published security advisories. Refreshed affected transitive image and build dependencies within supported ranges; no new direct dependencies or application source changes.

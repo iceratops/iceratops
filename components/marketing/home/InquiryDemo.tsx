@@ -59,7 +59,7 @@ const SCENES: StoryScene[] = [
     id: 'approved-reply',
     durationMs: 3800,
     phase: 'Reply',
-    caption: 'AI uses a response rule the business has already approved.',
+    caption: 'An AI-assisted reply follows rules the business has approved.',
   },
   {
     id: 'customer-reply',
@@ -667,7 +667,7 @@ export function InquiryDemo({ workingDemoUrl }: { workingDemoUrl?: string }) {
         <div className="max-w-2xl">
           <Eyebrow>{t('Example: Service inquiry workflow')}</Eyebrow>
           <h2 className="font-orbitron mt-4 text-xl font-bold leading-tight text-white sm:text-2xl">
-            {t('One example of connected systems at work.')}
+            {t('From inquiry to service, with every handoff connected.')}
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-300">
             {t(
@@ -676,13 +676,10 @@ export function InquiryDemo({ workingDemoUrl }: { workingDemoUrl?: string }) {
           </p>
         </div>
 
-        <details className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
-          <summary className="min-h-11 cursor-pointer content-center rounded-lg text-base font-semibold text-amber-200 marker:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
-            {t('Watch the service workflow')}
-          </summary>
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
           <ol
             aria-label={t('Workflow progress')}
-            className="mx-auto mt-7 flex max-w-3xl items-start justify-between gap-2"
+            className="mx-auto flex max-w-3xl items-start justify-between gap-2"
           >
             {PHASES.map((phase, index) => {
               const active = !showStaticSummary && index === currentPhaseIndex
@@ -715,11 +712,10 @@ export function InquiryDemo({ workingDemoUrl }: { workingDemoUrl?: string }) {
                     />
                   </div>
                   <span
-                    className={`hidden text-xs font-semibold sm:block ${active ? 'text-amber-200' : complete ? 'text-emerald-200' : 'text-slate-400'}`}
+                    className={`text-center text-[11px] font-semibold sm:text-xs ${active ? 'text-amber-200' : complete ? 'text-emerald-200' : 'text-slate-400'}`}
                   >
                     {t(phase)}
                   </span>
-                  <span className="sr-only sm:hidden">{t(phase)}</span>
                 </li>
               )
             })}
@@ -742,6 +738,14 @@ export function InquiryDemo({ workingDemoUrl }: { workingDemoUrl?: string }) {
               data-testid="inquiry-story"
               ref={stageRef}
             >
+              {!showStaticSummary ? (
+                <div
+                  aria-hidden="true"
+                  className="io-scene-progress absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-amber-300/70"
+                  key={sceneToken}
+                  style={{ '--io-scene-duration': `${currentScene.durationMs}ms` } as CSSProperties}
+                />
+              ) : null}
               <div aria-hidden="true" className="io-story-grid absolute inset-0" />
               <div aria-hidden="true" className="io-story-orb io-story-orb-one" />
               <div aria-hidden="true" className="io-story-orb io-story-orb-two" />
@@ -824,14 +828,28 @@ export function InquiryDemo({ workingDemoUrl }: { workingDemoUrl?: string }) {
           <p aria-live="polite" className="sr-only">
             {t(announcement)}
           </p>
+        </div>
+        <div className="reveal mt-6 rounded-2xl border border-amber-300/20 bg-amber-300/[0.04] p-6 sm:p-8">
+          <Eyebrow>{t('Built by Iceratops')}</Eyebrow>
+          <h3 className="font-orbitron mt-3 text-xl font-semibold text-white">
+            {t('ClearFlow: a working system example')}
+          </h3>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
+            {t(
+              'ClearFlow demonstrates service intake, qualification, owner review, and scheduling for an irrigation and drainage business. It is an Iceratops demonstration, not a client results claim.',
+            )}
+          </p>
           {workingDemoUrl ? (
-            <div className="mt-6">
-              <ButtonLink data-working-demo-cta="true" href={workingDemoUrl} variant="secondary">
-                {t('Try the working demo')}
-              </ButtonLink>
-            </div>
+            <ButtonLink
+              className="mt-5"
+              data-working-demo-cta="true"
+              href={workingDemoUrl}
+              variant="secondary"
+            >
+              {t('Explore ClearFlow')}
+            </ButtonLink>
           ) : null}
-        </details>
+        </div>
       </Container>
     </section>
   )

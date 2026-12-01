@@ -62,7 +62,7 @@ BASE_URL=http://127.0.0.1:3100 pnpm run validate:site
 
 `BASE_URL` can also point to a Netlify deploy preview. Use the checkout that produced that deployment: the script compares served pages with local route files, catalogs, and the Netlify detector.
 
-Checks cover 54 public pages across nine languages, route inventory, retired URLs, internal links, metadata, JSON-LD, form fields, server-rendered mobile fallbacks, and security headers. Requests use GET/HEAD; no inquiries are submitted. These checks do not measure layout, run browser interactions, or verify Netlify delivery. Use the viewport checklist in `AGENTS.md` for UI changes.
+Checks cover 63 public pages across nine languages, route inventory, retired URLs, internal links, metadata, JSON-LD, form fields, server-rendered mobile fallbacks, and security headers. Requests use GET/HEAD; no inquiries are submitted. These checks do not measure layout, run browser interactions, or verify Netlify delivery. Use the viewport checklist in `AGENTS.md` for UI changes.
 
 ### Environment and deployment
 

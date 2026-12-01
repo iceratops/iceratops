@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/marketing/Eyebrow'
+import { ButtonLink } from '@/components/primitives/Button'
 import { Container } from '@/components/primitives/Container'
 import type { Locale } from '@/lib/i18n'
 import { getTranslator } from '@/lib/translations'
@@ -6,7 +7,7 @@ import { getTranslator } from '@/lib/translations'
 const cards = [
   {
     title: 'Custom software & digital products',
-    text: 'Focused web applications, internal tools, operational platforms, and product prototypes built around a clear need.',
+    text: 'Custom applications, internal tools, and operational dashboards for work that off-the-shelf software cannot handle.',
     icon: (
       <svg
         aria-hidden="true"
@@ -40,7 +41,7 @@ const cards = [
   },
   {
     title: 'Workflow automation & AI',
-    text: 'Practical automation for requests, follow-up, and administration, with human controls for consequential decisions.',
+    text: 'AI-assisted responses, qualification, and follow-up, with human controls for pricing, commitments, and sensitive decisions.',
     icon: (
       <svg
         aria-hidden="true"
@@ -84,11 +85,11 @@ export function WhatWeBuild({ locale = 'en' }: { locale?: Locale }) {
         <div className="reveal max-w-2xl">
           <Eyebrow>{t('What we build')}</Eyebrow>
           <h2 className="font-orbitron mt-4 text-2xl font-bold leading-tight text-white sm:text-3xl">
-            {t('Technology that supports the way your organization works.')}
+            {t('Diagnose the workflow. Build the system it needs.')}
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-300">
             {t(
-              'Iceratops works with founders, operators, and established teams. Engagements range from focused improvements to custom platforms and connected systems.',
+              'We map how work moves, then build around your team. That might connect website forms, calls or messages with qualification, scheduling, CRM, follow-up, and reporting.',
             )}
           </p>
         </div>
@@ -109,6 +110,9 @@ export function WhatWeBuild({ locale = 'en' }: { locale?: Locale }) {
             </div>
           ))}
         </div>
+        <ButtonLink className="mt-8" href="/services" variant="secondary">
+          {t('Explore capabilities')}
+        </ButtonLink>
       </Container>
     </section>
   )

@@ -1,3 +1,4 @@
+import { privatePage } from '@/content/private'
 import { aboutPage, approachPage, servicesPage, site } from '@/content/site'
 import type { Locale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
@@ -8,17 +9,27 @@ const pages: Record<
   { title: string; description: string; absoluteTitle?: boolean; noIndex?: boolean }
 > = {
   '/': {
-    title: 'Iceratops | Custom Software, Websites & Workflow Automation',
+    title: 'Iceratops | Websites, Automation & Custom Software',
     description: site.shortDescription,
     absoluteTitle: true,
   },
   '/services': { title: 'Services', description: servicesPage.description },
+  '/private': {
+    title: 'Iceratops Private',
+    description: privatePage.description,
+    absoluteTitle: true,
+  },
+  '/private/success': {
+    title: 'Request received',
+    description: 'Thanks for contacting Iceratops. We reply within one business day.',
+    noIndex: true,
+  },
   '/approach': { title: approachPage.title, description: approachPage.description },
   '/about': { title: 'About', description: aboutPage.description },
   '/start-a-project': {
-    title: 'Start a project',
+    title: 'Get a workflow review',
     description:
-      'Start a conversation about custom software, a digital platform, website, workflow automation, or systems integration.',
+      'Get a workflow review for your growing service business or discuss a custom software and systems project.',
   },
   '/start-a-project/success': {
     title: 'Request received',

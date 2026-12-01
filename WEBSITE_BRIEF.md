@@ -4,13 +4,21 @@ This is the source of truth for the Iceratops website rebuild. Positioning, serv
 
 ## One-line positioning
 
-Iceratops is a founder-led technology company that builds software, digital products, websites, and connected systems for organizations worldwide.
+Iceratops builds connected revenue and operations systems that reduce leakage between inquiry and completed work. Founder-led, available for projects worldwide.
 
 ## Audience
 
-Founders, operators, and teams looking for a practical technical partner. The audience ranges from owner-led businesses and growing service companies to startups, professional organizations, and established teams with fragmented workflows or a custom software need.
+Primary beachhead: growing service businesses with meaningful inquiry volume, multiple people handling work, and operational complexity that has outgrown inboxes and spreadsheets. Qualify by the cost of the problem, not by a particular trade or arbitrary revenue threshold. Retain a clear upper-end path for larger or more complex organizations needing bespoke software, APIs, integrations, and operational systems.
 
 The visitor may be a business owner, operational leader, or technical stakeholder. The site must reassure them quickly that Iceratops is credible, hands-on, thoughtful, and practical.
+
+## Iceratops Private
+
+A distinct practice for personal and household coordination, with its own `/private` page and inquiry experience. The distinction is the work served, not the client's wealth or a premium tier of business software. Company operations, customer products, and large organizational systems remain business services. A founder or family office may need either or both.
+
+Private systems are built around an individual or household, their routines, properties, plans, documents, obligations, and trusted assistants, staff, or advisers. Lead with reduced coordination and clearer responsibilities. Agree access, connected tools, information storage and retention, ownership, support, timing, and cost per engagement. Use the same engineering standards for business and private projects. Do not invent privacy guarantees, certifications, concierge delivery, staffing, or proof of private-client work.
+
+Keep the main homepage business-first, with a compact Private introduction lower down. Private has a tailored form with optional role/household, no visible website field, a high-level outline prompt, and explicit inquiry context in the existing Netlify form. Its confirmation is `/private/success`. All nine locales remain equivalent.
 
 ## Global availability and company origin
 
@@ -24,7 +32,7 @@ The visitor may be a business owner, operational leader, or technical stakeholde
 Most first impressions will come from mobile browsers. Visitors land here from Instagram DMs, text messages, email links, and quick local searches done on a phone. A polished mobile experience is the difference between a kept lead and a lost one.
 
 - Design every page mobile-first. Layout, copy hierarchy, and CTA placement work on a small screen first, then scale up.
-- The primary CTA (Start a project) is visible and tappable without zoom on a 375px viewport.
+- The primary CTA (Get a workflow review) is visible and tappable without zoom on a 375px viewport.
 - Trust cues (founder-led, direct access, and "we reply within one business day") are visible quickly, not buried below a tall hero.
 - Hero sections stay compact on mobile, never full-height.
 - Cards stack cleanly. Side-by-side grids only on tablet and up.
@@ -62,7 +70,7 @@ These are the four approved capability areas. Use these names consistently.
 3. Workflow Automation & AI
 4. Systems & Integrations
 
-Present three ways to work together: focused projects, custom software and systems, and ongoing support. A one-off build or improvement is a valid engagement. Avoid a package menu with pilot terms, fixed delivery targets, or credit arrangements.
+Present three outcome-oriented ways to work together: Fix a bottleneck, Connect a workflow, and Build a custom operational system. Keep ongoing support explicit. A one-off improvement is a valid engagement. Avoid tiered packages, fixed delivery targets, or speculative prices.
 
 The company may also sell its own ready-made software. Present a product separately when it has a concrete offering, availability, and purchase or licensing terms. Do not imply an available product catalog before there is something specific to buy. Custom client deliverables and licensed software need distinct ownership language.
 
@@ -124,7 +132,7 @@ These rules apply to all visible website copy.
 ## Pricing direction
 
 - Do not publish service dollar amounts, starting-price menus, pilot delivery targets, credit arrangements, or monthly support rates on the general marketing site.
-- Explain focused projects, custom software and systems, and ongoing support without package-level commercial detail.
+- Explain bottleneck fixes, connected workflows, custom operational systems, and ongoing support without package-level commercial detail.
 - Agree scope, timing, cost, ownership, and any licensing terms after an initial conversation or technical review and before work begins.
 - A concrete ready-made product may have its own public price and purchase or licensing terms on a dedicated product surface when it is available.
 - Revisit service pricing presentation when real project evidence supports useful guidance.
@@ -161,20 +169,21 @@ The rebuild improves typography rhythm, copy clarity, and conversion architectur
 
 ## Conversion architecture
 
-The site has one primary CTA across every page: **Start a project**.
+The business site has one primary CTA concept: **Get a workflow review**. Iceratops Private has an audience-specific equivalent, **Discuss a private system**, leading to its inline inquiry form. Each page uses one primary inquiry concept.
 
-- Primary CTA label: "Start a project" ("Start a conversation" is acceptable in page headings and closing copy)
-- Primary CTA target: `/start-a-project`, matching its visible label. On that page, the header CTA stays visible and scrolls to the form (`#project-form`) instead of disappearing. The free workflow review remains available as a specific entry point when it fits the inquiry.
-- Secondary CTA: "Explore capabilities." "Try the working demo" is also allowed near the example and once on Services when a valid working-demo URL is configured.
-- Tertiary fallback: `hello@iceratops.com` mailto, always visible in footer
+- Keep the established `/start-a-project` URL and Netlify contact form contract. The page title is "Get a workflow review"; on that page the header CTA scrolls to `#project-form`.
+- The review is a free initial recommendation and fit check based on what the prospect shares, not a promise of a comprehensive audit or a finished system.
+- Secondary actions: "Watch the service workflow" links to the homepage example, "Explore capabilities" links to `/services`, and "Explore ClearFlow" appears only with a valid configured working-demo URL.
+- Tertiary fallback: `hello@iceratops.com` mailto, always visible in the footer.
+- Do not introduce competing booking/contact actions or a separate Contact navigation item.
 
-Do not introduce additional primary CTAs ("Book a call," "Buy now," "Schedule demo"). The funnel is intentionally narrow.
+Global navigation includes Services (`/services`), Approach (`/approach`), About (`/about`), Private (`/private`), and the contextual inquiry CTA. The footer mirrors this navigation plus Privacy and email. The mobile header retains a visible inquiry CTA. On `/private`, the CTA scrolls to `#private-inquiry`; `/private/success` returns to that form.
 
-Global navigation contains Services (`/services`), Approach (`/approach`), About (`/about`), and the Start a project CTA (`/start-a-project`). Each menu destination has its own page, with a matching English label and URL slug. Approach explains the project stages and what the client receives at each stage. On mobile, the CTA stays visible in the header. The footer mirrors the navigation, Privacy, and the `hello@iceratops.com` email.
+Homepage narrative: outcome-led hero and compact inquiry journey, visible inquiry-to-service demonstration and ClearFlow proof, disconnected-workflow problems and ideal customer, diagnosis and technical capabilities, outcome-oriented engagements, short delivery process, founder-led trust, and a final workflow review CTA. Preserve the slate/purple/yellow identity, Orbitron/Inter typography, logos, glass panels, ambient effects, responsive layout, and reduced-motion support.
 
-The homepage is a front door that previews the business, not a directory that restates other pages. Each section has one job: hero, a four-card capability preview, a short four-step process, a brief founder-led trust section, engagement context, one compact optional workflow example, and the final CTA. It does not duplicate the full services grid (that lives on `/services`) or the full About story. The homepage founder-led trust section is a short narrative (eyebrow, title, one paragraph), not a card grid.
+The hero direction is "Turn more inquiries into booked work." Present intake, qualification, scheduling, CRM, follow-up, handoff, and reporting as workflow examples to scope, not universally supported integrations. Calls and messages are potential inputs, not a promise of phone-tree IVR services. AI is an implementation capability, with human controls, not the headline or the product.
 
-Keep the booking workflow as one specific demonstration, clearly labeled and expandable for visitors who want the detail. It must not dominate the homepage or define the company. The hero and Services visuals should represent broader applications, integrations, and data rather than repeat the inquiry-to-booking story.
+The booking animation uses a clearly fictional business and shows the connected customer journey. Keep it visible on mobile and desktop, with playback controls, a transcript, and a static reduced-motion fallback. ClearFlow is a separate concrete demonstration of structured intake, qualification, owner review, and scheduling, not a claim of customer results or a signal that Iceratops is a landscaping contractor.
 
 Do not duplicate the Understand, Scope, Build, Handoff process module across nearby pages. The homepage shows the short version with step names and one-line summaries only, followed by a link to `/approach`. The Approach page expands each stage with practical detail and its expected deliverable. `/services` leads with the capabilities and refers to the process only as a brief narrative lower on the page.
 
@@ -185,7 +194,9 @@ Do not duplicate the Understand, Scope, Build, Handoff process module across nea
 /services                        Services overview
 /approach                        Project stages and deliverables
 /about                           About Iceratops
-/start-a-project                 Project inquiry and optional workflow review form
+/private                         Iceratops Private and personal systems inquiry
+/private/success                 Noindex private inquiry confirmation
+/start-a-project                 Workflow review and custom project inquiry form
 /start-a-project/success         Noindex confirmation route
 /privacy                         Plain-language privacy notice
 ```

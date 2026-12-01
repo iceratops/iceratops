@@ -2,9 +2,8 @@ export const site = {
   name: 'Iceratops',
   url: 'https://iceratops.com',
   shortDescription:
-    'Iceratops builds software, digital products, websites, and connected systems for organizations worldwide.',
-  footerTagline:
-    'Founder-led software, websites, automation, and connected systems. Available for projects worldwide.',
+    'Iceratops builds websites, automations, and custom software that connect customer inquiries to booked and completed work.',
+  footerTagline: 'Connected revenue and operations systems. Founder-led, available worldwide.',
   origin: {
     city: 'Pflugerville',
     state: 'Texas',
@@ -25,25 +24,13 @@ export const site = {
 } as const
 
 export const contactPage = {
-  title: 'Start a project',
+  title: 'Get a workflow review',
   description:
-    "Tell us what you are trying to build or improve. We'll reply within one business day with a practical next step.",
-  reviewDetails: [
-    {
-      title: 'What to share',
-      text: 'The product, website, workflow, or connected system you want to build or improve.',
-    },
-    {
-      title: 'What you receive',
-      text: 'A clear first recommendation, likely scope, and an honest fit check. A free workflow review is available when that is the right starting point.',
-    },
-    {
-      title: 'What happens next',
-      text: 'We reply within one business day. If a short call or technical review would help, we will suggest one. Scope, timing, and cost are agreed before work begins.',
-    },
-  ] as const,
+    'Tell us where work slows down or what you want to build. We reply within one business day.',
+  reviewSummary:
+    'The initial review is free. We use what you share to suggest a practical next step.',
   success: {
-    title: 'Thanks, your project inquiry is in.',
+    title: 'Thanks, your review request is in.',
     description:
       "We'll review what you shared and reply within one business day with a practical next step.",
   },
@@ -51,9 +38,9 @@ export const contactPage = {
 
 export const servicesPage = {
   eyebrow: 'Services',
-  title: 'Software and systems built around your goals.',
+  title: 'Connect your tools from inquiry to delivery.',
   description:
-    'From focused website and automation projects to custom software and connected platforms, Iceratops builds systems that fit how your organization works.',
+    'We build websites, custom software, and integrations that help your team capture inquiries, follow up, and hand work over.',
   closingCta: {
     title: 'Let us talk about what you need to build.',
   },
@@ -73,12 +60,12 @@ export const approachPage = {
     {
       name: 'Understand',
       text: 'We talk through your goals, current tools, and the people who will use the system. Together, we identify the problem worth solving and what a useful first outcome looks like.',
-      outcome: 'A shared understanding of the need and the next step.',
+      outcome: 'A summary of the problem, the goal, and the proposed next step.',
     },
     {
       name: 'Scope',
       text: 'We define the deliverables, integrations, and technical boundaries. Scope, timing, cost, ownership, and software licensing terms are agreed before work begins.',
-      outcome: 'An agreed scope with clear responsibilities and deliverables.',
+      outcome: 'A written scope with deliverables, responsibilities, and acceptance checks.',
     },
     {
       name: 'Build',
@@ -95,9 +82,9 @@ export const approachPage = {
 
 export const aboutPage = {
   eyebrow: 'About',
-  title: 'A founder-led technology company built for practical execution.',
+  title: 'Founder-led software development.',
   description:
-    'Iceratops combines software-engineering depth with practical business understanding. Available for projects worldwide.',
+    'We build websites, workflows, and custom software for teams that need their tools to work together.',
   story: [
     'Clients work directly with the person designing and building the system. That keeps requirements clear, decisions close to the work, and technical tradeoffs easy to understand.',
     'The work draws on software engineering, cloud infrastructure, security, automation, and large-scale technical delivery. Each project is shaped around a real operational need, then built and tested in understandable stages.',

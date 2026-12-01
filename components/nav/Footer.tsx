@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
+import { FooterInquiryLink } from '@/components/nav/FooterInquiryLink'
 import { Container } from '@/components/primitives/Container'
-import { headerNavItems, primaryCta } from '@/content/navigation'
+import { headerNavItems } from '@/content/navigation'
 import { site } from '@/content/site'
 import type { Locale } from '@/lib/i18n'
 import { getTranslator } from '@/lib/translations'
@@ -37,9 +38,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
               {t(item.label)}
             </Link>
           ))}
-          <Link className={linkClasses} href={primaryCta.href}>
-            {t(primaryCta.label)}
-          </Link>
+          <FooterInquiryLink className={linkClasses} />
           <Link className={linkClasses} href="/privacy">
             {t('Privacy')}
           </Link>

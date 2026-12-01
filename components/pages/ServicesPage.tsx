@@ -1,5 +1,6 @@
 import { ClosingCta } from '@/components/marketing/ClosingCta'
 import { PageHero } from '@/components/marketing/PageHero'
+import { PrivateIntro } from '@/components/marketing/PrivateIntro'
 import { SectionHeading } from '@/components/marketing/SectionHeading'
 import { ServiceCardGrid } from '@/components/marketing/services/ServiceCardGrid'
 import { SystemsDiagram } from '@/components/marketing/visuals/SystemsDiagram'
@@ -48,6 +49,16 @@ export default function ServicesPage({ locale = 'en' }: { locale?: Locale }) {
               eyebrow={t(servicesHowWeWork.eyebrow)}
               title={t(servicesHowWeWork.title)}
             />
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <h3 className="font-orbitron text-sm font-semibold text-white">
+                {t('Support after launch')}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-300">
+                {t(
+                  'We can agree on ongoing support for the systems we build. It can cover updates, integration checks, and improvements as your workflow changes.',
+                )}
+              </p>
+            </div>
             {workingDemoUrl ? (
               <ButtonLink
                 className="mt-6"
@@ -65,6 +76,7 @@ export default function ServicesPage({ locale = 'en' }: { locale?: Locale }) {
         </Container>
       </Section>
 
+      <PrivateIntro locale={locale} />
       <ClosingCta locale={locale} title={t(servicesPage.closingCta.title)} />
     </>
   )

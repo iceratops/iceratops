@@ -18,23 +18,11 @@ export default function ContactPage({ locale = 'en' }: { locale?: Locale }) {
           <p className="mt-5 text-base leading-7 text-slate-200 sm:text-lg">
             {t(contactPage.description)}
           </p>
-        </div>
-
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {contactPage.reviewDetails.map((item, index) => (
-            <div
-              className="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-              key={item.title}
-              style={{ transitionDelay: `${index * 80}ms` }}
-            >
-              <h2 className="font-orbitron text-sm font-semibold text-white">{t(item.title)}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-300">{t(item.text)}</p>
-            </div>
-          ))}
+          <p className="mt-3 text-sm leading-6 text-slate-300">{t(contactPage.reviewSummary)}</p>
         </div>
 
         <div
-          className="reveal mt-10 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:p-8"
+          className="reveal mt-8 scroll-mt-32 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:p-8"
           id={projectFormId}
         >
           <ContactForm />

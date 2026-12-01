@@ -4,12 +4,12 @@ export type NavItem = {
 }
 
 /**
- * Single conversion action for the whole site. The header, mobile drawer, and
- * footer all read this so the CTA target and label never drift apart.
+ * Business inquiry action. Private pages use the audience-specific variant
+ * below; each page keeps one primary conversion concept.
  */
 export const primaryCta = {
   href: '/start-a-project',
-  label: 'Start a project',
+  label: 'Get a workflow review',
 } as const satisfies NavItem
 
 /**
@@ -17,14 +17,20 @@ export const primaryCta = {
  * header CTA's in-page scroll target and the form's id cannot drift apart.
  */
 export const projectFormId = 'project-form'
+export const privateFormId = 'private-inquiry'
+export const privateCta = {
+  href: `/private#${privateFormId}`,
+  label: 'Discuss a private system',
+} as const satisfies NavItem
 
 /**
  * The one nav list. Desktop header and the mobile drawer both render this, so
- * their intent is identical: three destinations plus the project CTA. Contact
+ * their intent is identical: four destinations plus the contextual inquiry CTA. Contact
  * is not a nav destination; the CTA carries the conversion path.
  */
 export const headerNavItems = [
   { href: '/services', label: 'Services' },
   { href: '/approach', label: 'Approach' },
   { href: '/about', label: 'About' },
+  { href: '/private', label: 'Private' },
 ] as const satisfies readonly NavItem[]

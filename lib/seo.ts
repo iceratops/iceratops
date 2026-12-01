@@ -15,6 +15,7 @@ export const publicRoutes = [
   { path: '/services' },
   { path: '/approach' },
   { path: '/about' },
+  { path: '/private' },
   { path: '/start-a-project' },
   { path: '/privacy' },
 ] as const

@@ -14,11 +14,11 @@ export function FinalCta({ locale = 'en' }: { locale?: Locale }) {
             {t('Ready when you are')}
           </p>
           <h2 className="font-orbitron mx-auto mt-4 max-w-2xl text-2xl font-bold leading-snug text-white sm:text-3xl">
-            {t('Let us talk about what you need to build.')}
+            {t('Find the gaps in your workflow.')}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-300">
             {t(
-              'Share the product, website, workflow, or system you want to improve. We’ll reply within one business day with a clear, no-pressure next step.',
+              'Show us where inquiries stall or work gets handed back. We’ll reply within one business day with a practical next step.',
             )}
           </p>
           <div className="mt-8 flex justify-center">

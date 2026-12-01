@@ -7,7 +7,13 @@ import { useI18n } from '@/components/i18n/I18nProvider'
 import Link from '@/components/i18n/LocalizedLink'
 import { ButtonLink } from '@/components/primitives/Button'
 import { Container } from '@/components/primitives/Container'
-import { headerNavItems, primaryCta, projectFormId } from '@/content/navigation'
+import {
+  headerNavItems,
+  primaryCta,
+  privateCta,
+  privateFormId,
+  projectFormId,
+} from '@/content/navigation'
 import { cx } from '@/lib/classes'
 import { unlocalizedPath } from '@/lib/i18n'
 
@@ -97,18 +103,23 @@ export function Header() {
     return () => query.removeEventListener('change', onChange)
   }, [open])
 
-  // Exact matches only: the site has no nested public routes, and prefix
-  // matching would wrongly highlight parents if any are ever added. Trailing
-  // slashes are normalized so a trailingSlash config change cannot break this.
+  // Exact matches keep confirmation pages from highlighting a parent item.
+  // Normalize trailing slashes for the active state and contextual CTA.
   const path = unlocalizedPath(pathname)
   const normalizedPath = path.length > 1 ? path.replace(/\/$/, '') : path
   const isActive = (href: string) => normalizedPath === href
 
-  // The CTA never disappears. On the form page itself it scrolls to the form
-  // instead of navigating away; everywhere else (including the success page) it
-  // links to the form route. Same behaviour on desktop and mobile.
+  // Each audience gets one inquiry action. On its form page the CTA scrolls
+  // to that form; confirmations link back to the matching inquiry experience.
   const onFormPage = normalizedPath === primaryCta.href
-  const ctaHref = onFormPage ? `#${projectFormId}` : primaryCta.href
+  const isPrivate = normalizedPath === '/private' || normalizedPath.startsWith('/private/')
+  const cta = isPrivate ? privateCta : primaryCta
+  const ctaHref =
+    normalizedPath === '/private'
+      ? `#${privateFormId}`
+      : onFormPage
+        ? `#${projectFormId}`
+        : cta.href
 
   return (
     <header
@@ -152,16 +163,22 @@ export function Header() {
             </Link>
           ))}
           <ButtonLink className="ms-2" href={ctaHref} size="sm">
-            {t(primaryCta.label)}
+            {t(cta.label)}
           </ButtonLink>
         </nav>
 
         <ButtonLink
-          className="min-h-11 flex-none px-3 py-2 text-xs lg:hidden"
+          className="min-h-11 flex-none lg:hidden"
           href={ctaHref}
           size="sm"
+          style={{
+            maxWidth: '48%',
+            padding: '0.5rem 0.75rem',
+            fontSize: '0.75rem',
+            lineHeight: '1rem',
+          }}
         >
-          {t(primaryCta.label)}
+          {t(cta.label)}
         </ButtonLink>
 
         <button
@@ -185,11 +202,9 @@ export function Header() {
             strokeWidth={2}
             viewBox="0 0 24 24"
           >
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            )}
+            <path className="menu-line menu-line-top" d="M4 7h16" strokeLinecap="round" />
+            <path className="menu-line menu-line-middle" d="M4 12h16" strokeLinecap="round" />
+            <path className="menu-line menu-line-bottom" d="M4 17h16" strokeLinecap="round" />
           </svg>
         </button>
       </Container>

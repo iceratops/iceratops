@@ -30,7 +30,7 @@ Iceratops is a multilingual marketing site: Next.js 15 App Router, React 19, Typ
 - When English source copy changes, update its keys and translations across all nine `content/locales/*.json` catalogs; preserve placeholders. Use `getTranslator` in server components and `useI18n` in client components. Use `LocalizedLink` or `localizedPath` for internal links; Arabic and Urdu are RTL.
 - Contact field changes span `components/marketing/ContactForm.tsx`, `lib/contact-form.ts`, `public/__forms.html`, and `scripts/check-site.mjs`. Preserve the `contact` form name and compatibility fields; never log inquiry PII.
 - Security headers exist in both `next.config.ts` and `netlify.toml`. Keep production policies aligned; development permits script evaluation for Next tooling.
-- Preserve the brief's dark slate/purple gradient, yellow accent, Orbitron/Inter typography, mobile-first layout, and single primary CTA, **Start a project**. No invented social proof or em dashes in website copy.
+- Preserve the brief's dark slate/purple gradient, yellow accent, Orbitron/Inter typography, mobile-first layout, and one primary CTA per audience: **Get a workflow review** for business and **Discuss a private system** on Private pages. No invented social proof or em dashes in website copy.
 
 ## Development and verification
 

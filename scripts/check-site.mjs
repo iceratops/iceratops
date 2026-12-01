@@ -12,7 +12,15 @@ import { readdir, readFile } from 'node:fs/promises'
 
 const baseUrl = new URL(process.env.BASE_URL ?? 'http://127.0.0.1:3000')
 const canonicalOrigin = 'https://iceratops.com'
-const baseRoutes = ['/', '/services', '/approach', '/about', '/start-a-project', '/privacy']
+const baseRoutes = [
+  '/',
+  '/services',
+  '/approach',
+  '/about',
+  '/private',
+  '/start-a-project',
+  '/privacy',
+]
 const locales = ['en', 'ar', 'ur', 'hi', 'es', 'fr', 'pt', 'zh-Hans', 'zh-Hant']
 const languageTags = ['en', 'ar-SA', 'ur', 'hi', 'es', 'fr', 'pt-BR', 'zh-Hans', 'zh-Hant']
 const localPath = (path, locale) =>
@@ -23,7 +31,8 @@ const expectedPublicRoutes = locales.flatMap((locale) =>
 const expectedAppPageRoutes = [
   ...baseRoutes,
   '/start-a-project/success',
-  ...[...baseRoutes, '/start-a-project/success'].map(
+  '/private/success',
+  ...[...baseRoutes, '/start-a-project/success', '/private/success'].map(
     (path) => `/[locale]${path === '/' ? '' : path}`,
   ),
 ]
@@ -181,7 +190,9 @@ async function checkPublicRoutes() {
 async function checkInternalLinks() {
   const sources = [
     ...expectedPublicRoutes,
-    ...locales.map((locale) => localPath('/start-a-project/success', locale)),
+    ...locales.flatMap((locale) =>
+      ['/start-a-project/success', '/private/success'].map((route) => localPath(route, locale)),
+    ),
   ]
   for (const source of sources) {
     const page = await loadPage(source)
@@ -279,6 +290,7 @@ async function checkUtilityRoutes() {
     'email',
     'first-name',
     'form-name',
+    'inquiry-type',
     'last-name',
     'message',
     'name',
@@ -290,6 +302,7 @@ async function checkUtilityRoutes() {
   ]
   for (const [label, html, expectedAction, isDetectorSource] of [
     ['project inquiry form', review.html, '/__forms.html', false],
+    ['private inquiry form', (await loadPage('/private')).html, '/__forms.html', false],
     ['served Netlify detector form', detector.html, undefined, false],
     ['source Netlify detector form', detectorSource, undefined, true],
   ]) {
@@ -447,7 +460,7 @@ async function checkLocalizedPages() {
   const english = JSON.parse(await readFile('content/locales/en.json', 'utf8'))
   for (const [index, locale] of locales.entries()) {
     const messages = JSON.parse(await readFile(`content/locales/${locale}.json`, 'utf8'))
-    for (const route of [...baseRoutes, '/start-a-project/success']) {
+    for (const route of [...baseRoutes, '/start-a-project/success', '/private/success']) {
       const path = localPath(route, locale)
       const page = await loadPage(path)
       const htmlTag = page.html.match(/<html\b[^>]*>/i)?.[0] ?? ''
@@ -478,6 +491,7 @@ async function checkLocalizedPages() {
         ['/services', 'Services'],
         ['/approach', 'Approach'],
         ['/about', 'About'],
+        ['/private', 'Private'],
       ]) {
         const matches = navLinks.filter(
           (match) => findAttribute(match[1], 'href') === localPath(destination, locale),
@@ -512,7 +526,7 @@ async function checkLocalizedPages() {
             recordFailure(`${path} retains English copy: ${key}`)
         }
       }
-      if (route === '/start-a-project') {
+      if (route === '/start-a-project' || route === '/private') {
         const form = findNamedForm(page.html, 'contact')
         const enForm = findNamedForm((await loadPage('/start-a-project')).html, 'contact')
         if (
@@ -521,6 +535,12 @@ async function checkLocalizedPages() {
         )
           recordFailure(`${path} changes the form field contract`)
         const inputs = form?.body.match(/<input\b[^>]*>/gi) ?? []
+        const inquiryType = inputs.find((tag) => findAttribute(tag, 'name') === 'inquiry-type')
+        if (
+          !inquiryType ||
+          findAttribute(inquiryType, 'value') !== (route === '/private' ? 'private' : 'business')
+        )
+          recordFailure(`${path} loses its inquiry context`)
         const language = inputs.find((tag) => findAttribute(tag, 'name') === 'website-language')
         if (!language || findAttribute(language, 'value') !== languageTags[index])
           recordFailure(`${path} omits the inquiry language`)
